@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tower life extension planner | Nitipong Praphaphankul</title>
+<meta name="description" content="Plan inspection and retrofit of aging wind turbine towers: failure risk of every weld, a risk-ladder rule, exact system risk and cost, and a 30-turbine farm view.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfbf9;--surface:#fff;--surface-2:#f4f4f2;--ink:#141414;--soft:#3a3a3a;--muted:#6b6b6b;
+--line:rgba(0,0,0,.12);--line-strong:rgba(0,0,0,.3);--chula:#DE5C8E;
+--display:"Newsreader",Georgia,serif;--body:"Inter",system-ui,sans-serif;
+--mono:"JetBrains Mono",ui-monospace,monospace;--maxw:1200px;--pad:clamp(20px,5vw,48px);--ease:cubic-bezier(.22,.61,.36,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+header{position:sticky;top:0;z-index:20;background:rgba(251,251,249,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+.hbar{display:flex;align-items:center;justify-content:space-between;height:64px;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:500;font-size:14px}
+.brand .np{width:28px;height:28px;border:1px solid var(--ink);display:grid;place-items:center;font:500 11px var(--mono)}
+nav{display:flex;gap:22px}nav a{font:11px var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--muted);text-decoration:none}
+nav a.on,nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;background:var(--ink);color:#fff;border:1px solid var(--ink);
+font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:all .2s var(--ease)}
+.btn:hover{background:#fff;color:var(--ink)}.btn.ghost{background:transparent;color:var(--ink)}.btn.ghost:hover{background:var(--ink);color:#fff}
+.hero{padding:72px 0 36px}
+.kicker{font:11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px}
+.kicker:before{content:"";width:8px;height:8px;background:var(--ink)}
+h1{font:500 clamp(36px,5.4vw,66px)/1.04 var(--display);letter-spacing:-.02em;margin:18px 0 18px;max-width:15ch}
+h1 span{color:var(--muted)}
+.lead{font:italic 400 clamp(18px,2vw,22px)/1.45 var(--display);color:var(--soft);max-width:60ch;margin:0 0 26px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:var(--surface);margin-top:34px}
+.kpi{padding:18px 20px;border-right:1px solid var(--line)}.kpi:last-child{border-right:0}
+.kpi .l{font:10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.kpi .v{font:500 34px/1.1 var(--display);margin-top:6px}.kpi .v.pink{color:var(--chula)}
+.kpi .s{font-size:12px;color:var(--muted)}
+section{padding:64px 0;border-top:1px solid var(--line)}
+.sec{display:grid;grid-template-columns:220px 1fr;gap:40px}
+.sec .num{font:11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-top:10px}
+h2{font:500 clamp(28px,3vw,38px)/1.15 var(--display);letter-spacing:-.015em;margin:0 0 12px}
+.sec p.intro{color:var(--soft);max-width:70ch;margin:0 0 26px}
+.card{background:var(--surface);border:1px solid var(--line);padding:22px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line-strong)}
+.seg button{background:#fff;border:0;border-right:1px solid var(--line);padding:10px 14px;font:11px var(--mono);letter-spacing:.08em;
+text-transform:uppercase;cursor:pointer;color:var(--soft)}.seg button:last-child{border-right:0}
+.seg button.on{background:var(--ink);color:#fff}
+.lab{font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);min-width:170px}
+input[type=range]{flex:1;min-width:180px;accent-color:var(--ink)}
+.val{font:500 13px var(--mono);min-width:80px;text-align:right}
+.steps{counter-reset:s}.step{display:grid;grid-template-columns:38px 1fr;gap:14px;margin:20px 0}
+.step .n{font:500 12px var(--mono);color:var(--chula)}
+.formula{font:italic 20px/1.5 var(--display);background:var(--surface-2);padding:14px 18px;margin:12px 0;border-left:2px solid var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;border-bottom:1px solid var(--line-strong);padding:8px 6px}
+td{border-bottom:1px solid var(--line);padding:5px 6px;vertical-align:middle}
+td select{font:12px var(--body);border:1px solid var(--line-strong);background:#fff;padding:3px 4px;max-width:100%}
+.dot{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.plot{width:100%;height:420px}
+.tag{font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--chula);margin-left:8px}
+.verdict{font:italic 20px/1.5 var(--display);margin:16px 0 0}
+pre{background:#141414;color:#e8e8e6;padding:20px;overflow:auto;font:12.5px/1.55 var(--mono)}
+.cite{font-size:14px;color:var(--soft)}
+footer{border-top:1px solid var(--line);padding:30px 0;font-size:13px;color:var(--muted)}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease)}.reveal.in{opacity:1;transform:none}
+.note{font-size:13px;color:var(--muted)}
+#err{display:none;color:#b30000;font:12px var(--mono);margin-top:8px}
+@media (max-width:960px){.hero-grid,.two,.sec{grid-template-columns:1fr}nav{display:none}.kpis{grid-template-columns:1fr 1fr}.kpi{border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<header><div class="wrap hbar">
+<a class="brand" href="https://nitipong.com"><span class="np">NP</span>Nitipong Praphaphankul</a>
+<nav><a href="#input">Input</a><a href="#risk">Risk</a><a href="#plan">Plan</a><a href="#front">Results</a><a href="#farm">Farm</a><a href="#code">Code</a></nav>
+<a class="btn" href="https://github.com/cnnitipong/tower-life-extension">GitHub</a>
+</div></header>
+
+<main>
+<div class="wrap hero">
+<div class="hero-grid">
+<div>
+<div class="kicker">Wind tower life extension</div>
+<h1>Inspect early, strengthen little. <span>Plan an old tower in seconds.</span></h1>
+<p class="lead">Every weld of a 20-year-old 5-MW tower has its own failure risk. Choose a target, let a risk-ladder rule pick the actions, change any weld by hand, and see the exact system risk and the cost of the plan.</p>
+<a class="btn" href="#input">Start planning</a> <a class="btn ghost" href="#farm">Farm view</a>
+<div id="err">Plotly could not be loaded; the numbers still work but charts are hidden.</div>
+</div>
+<div><div id="heroPlot" class="plot" style="height:360px"></div></div>
+</div>
+<div class="kpis">
+<div class="kpi"><div class="l">System risk, 15 yr</div><div class="v pink" id="kP">-</div><div class="s" id="kPs">exact quadrature</div></div>
+<div class="kpi"><div class="l">Plan cost</div><div class="v pink" id="kC">-</div><div class="s">kEUR incl. access and downtime</div></div>
+<div class="kpi"><div class="l">Welds treated now</div><div class="v" id="kN">-</div><div class="s" id="kNs">of 24</div></div>
+<div class="kpi"><div class="l">Best-known plan, same risk</div><div class="v" id="kB">-</div><div class="s" id="kBs">kEUR, from the paper</div></div>
+</div>
+</div>
+
+<section id="input" class="reveal"><div class="wrap sec">
+<div class="num">01 / Input</div>
+<div>
+<h2>Choose the tower and the target</h2>
+<p class="intro">Four cases from the paper: the reference site A, a turbulent site W, a mild site B with a 25-year-old tower, and site A with low-toughness steel. The target is the probability that the tower fails during the 15-year extension.</p>
+<div class="card">
+<div class="row"><span class="lab">Case</span><div class="seg" id="caseSeg"></div></div>
+<div class="row"><span class="lab">Target P<sub>sys</sub></span><input type="range" id="tgt" min="0" max="100" value="50"><span class="val" id="tgtV"></span></div>
+<div class="row"><span class="lab">Target divisor</span><div class="seg" id="divSeg"><button data-v="1" class="on">none</button><button data-v="2">÷ 2</button><button data-v="5">÷ 5 field MPI</button></div></div>
+<div class="row"><span class="lab">Lost production</span><input type="range" id="lp" min="0" max="40" value="12"><span class="val" id="lpV"></span></div>
+<p class="note">The ladder works detail by detail, so its system risk can exceed the target; the paper recommends halving the target, or dividing it by about five when field inspection only finds cracks of 2 to 3 mm.</p>
+</div>
+</div></div></section>
+
+<section id="risk" class="reveal"><div class="wrap sec">
+<div class="num">02 / Risk per weld</div>
+<div>
+<h2>Where the risk sits</h2>
+<p class="intro">The failure probability of each weld over the extension without any action, already updated on the years the tower has survived. The ladder compares each weld with the target.</p>
+<div class="steps">
+<div class="step"><div class="n">01</div><div>Ratio of each weld to the target<div class="formula">r<sub>i</sub> = p<sub>0,i</sub> / P<sub>target</sub></div></div></div>
+<div class="step"><div class="n">02</div><div>Action from the ladder: patch and inspect if r ≥ 3, HFMI and inspect if 1.5 ≤ r &lt; 3, inspect if 0.2 ≤ r &lt; 1.5, re-inspect only if 0.05 ≤ r &lt; 0.2, nothing below; everything treated now is inspected again at 7.5 years.</div></div>
+</div>
+<div id="riskPlot" class="plot"></div>
+</div></div></section>
+
+<section id="plan" class="reveal"><div class="wrap sec">
+<div class="num">03 / Plan</div>
+<div>
+<h2>The plan, weld by weld</h2>
+<p class="intro">The ladder fills the table. Change any option to see how the exact system risk and the cost respond.<span class="tag" id="calc"></span></p>
+<div class="two">
+<div class="card" style="padding:12px"><table><thead><tr><th>Weld</th><th>z [m]</th><th>p<sub>0</sub></th><th>Option</th></tr></thead><tbody id="planBody"></tbody></table></div>
+<div><div id="towerPlot" class="plot" style="height:760px"></div></div>
+</div>
+<div class="formula">P<sub>sys</sub> = Σ<sub>k</sub> w<sub>k</sub> [ 1 − Π<sub>i</sub> (1 − p<sub>i</sub>(a<sub>i</sub> | U<sub>k</sub>, G<sub>k</sub>)) ]</div>
+<p class="note">Sum over the quadrature nodes of the shared load and material variable U and the storm factor G, as in the paper. The browser uses the nodes that carry 99.9999 % of the weight; results agree with the paper's quadrature to better than 0.1 %.</p>
+</div></div></section>
+
+<section id="front" class="reveal"><div class="wrap sec">
+<div class="num">04 / Results</div>
+<div>
+<h2>Your plan against the best-known front</h2>
+<p class="intro">Grey: the best-known cost-risk front of the paper, from exact mixed-integer fronts, annealing and rules. Black: the ladder for all targets. Pink: your current plan.</p>
+<div id="frontPlot" class="plot"></div>
+<p class="verdict" id="verdict"></p>
+<div class="row" style="margin-top:16px"><button class="btn" id="dlJ">Download plan JSON</button><button class="btn ghost" id="dlC">Download plan CSV</button></div>
+</div></div></section>
+
+<section id="farm" class="reveal"><div class="wrap sec">
+<div class="num">05 / Farm</div>
+<div>
+<h2>Thirty towers at once</h2>
+<p class="intro">A 5 by 6 farm with wake turbulence and six towers of low-toughness steel. Planning all towers together lets the lightly loaded ones carry less risk and the heavily loaded ones more, at a lower total cost than a common target.</p>
+<div class="row"><span class="lab">Farm plan</span><div class="seg" id="farmSeg"><button data-v="none">No action</button><button data-v="opt1">E[N] = 1</button><button data-v="opt03" class="on">E[N] = 0.3</button><button data-v="opt01">E[N] = 0.1</button><button data-v="uni03">Same target, 0.3</button></div></div>
+<div class="two"><div id="farmPlot" class="plot" style="height:460px"></div><div class="card"><table><tbody id="farmTab"></tbody></table><p class="note">E[N]: expected number of tower failures in the extension. Tower risk is the colour; low-toughness towers are marked with a square base.</p></div></div>
+</div></div></section>
+
+<section id="code" class="reveal"><div class="wrap sec">
+<div class="num">06 / Code</div>
+<div>
+<h2>Reproduce it</h2>
+<p class="intro">The full model (OpenSees tower and shell models, spectral fatigue, fracture mechanics, storm fracture, QUBO and exact fronts) is on GitHub.</p>
+<pre>git clone https://github.com/cnnitipong/tower-life-extension
+cd tower-life-extension && pip install -r requirements.txt
+python - &lt;&lt;'PY'
+from problem import Instance
+from guide import ladder
+I = Instance("A24u")                       # site A, 20-year-old tower
+plan = ladder(I.s1[:, 0] / 0.005, (3, 1.5, 0.2, 0.05))   # target 1 %, halved
+print(I.F(plan[None], "bi", "exact"))      # [[total cost kEUR, P_sys]]
+PY</pre>
+<div class="card cite"><b>Cite:</b> N. Praphaphankul, C. Khosakitchalert. Inspect early, strengthen little: cost–risk optimization of inspection and retrofit for aging wind turbine towers and farms. Submitted to <i>Structures</i>.</div>
+<p style="margin-top:18px"><a class="btn" href="https://github.com/cnnitipong/tower-life-extension">GitHub</a></p>
+</div></div></section>
+</main>
+
+<footer><div class="wrap">© <span id="yr"></span> Nitipong Praphaphankul · Department of Architecture, Chulalongkorn University · <a href="https://nitipong.com">nitipong.com</a></div></footer>
+
+<script>/*DATA*/</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.2/plotly.min.js"></script>
+<script>
+if(typeof Plotly==="undefined"){document.write('<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"><\/script>')}
+</script>
+<script>
+"use strict";
+const D = window.TOWER_DATA;
+const OPT = ["none","inspect","HFMI","inspect + HFMI","Fe-SMA","inspect + Fe-SMA"];
+const OPTC = ["#d9d9d9","#3a7bd5","#2ca25f","#99d8c9","#e34a33","#b30000"];
+const S = {caseKey:"A", target:0.01, div:1, lp:0.12, plan:null, P:{}, W:{}};
+const plotOK = () => typeof Plotly !== "undefined";
+const fmtP = p => (100*p).toFixed(p < 0.01 ? 3 : 2) + " %";
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+async function inflate(b64){
+  const bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+  const ds = new DecompressionStream("gzip");
+  const buf = await new Response(new Blob([bin]).stream().pipeThrough(ds)).arrayBuffer();
+  return buf;
+}
+async function loadCase(key){
+  if (S.P[key]) return;
+  const c = D.cases[key];
+  const q = new Uint16Array(await inflate(c.p));
+  const w = new Float32Array(await inflate(c.w));
+  const p = new Float32Array(q.length);
+  for (let i=0;i<q.length;i++) p[i] = Math.pow(10, q[i]/65535*15 - 15);
+  S.P[key] = p; S.W[key] = w;
+}
+function psys(key, plan){
+  const c = D.cases[key], p = S.P[key], w = S.W[key], k = w.length, K = c.K;
+  let tot = 0;
+  for (let n=0;n<k;n++){
+    let prod = 1;
+    for (let i=0;i<c.nd;i++) prod *= 1 - p[(i*K + plan[i])*k + n];
+    tot += w[n]*(1-prod);
+  }
+  return tot;
+}
+function cost(key, plan, lp){
+  const c = D.cases[key];
+  let tot = 0;
+  for (let i=0;i<c.nd;i++) tot += c.c[i][plan[i]] + lp*c.h[i][plan[i]];
+  const secs = [...new Set(c.dets.map(d=>d.sec))];
+  for (const z of secs){
+    const idx = c.dets.map((d,i)=>d.sec===z?i:-1).filter(i=>i>=0);
+    const need = {I: idx.some(i=>plan[i]%6>0), E: idx.some(i=>[4,5].includes(plan[i]%6)), I2_1: idx.some(i=>plan[i]>=6)};
+    for (const key2 of Object.keys(need)) if (need[key2] && c.ycost[key2]) tot += c.ycost[key2][z] + lp*c.yh[key2][z];
+  }
+  return tot;
+}
+function ladder(key, T){
+  const c = D.cases[key];
+  return c.p0.map(p0 => { const r = p0/T; return r>=3?11: r>=1.5?9: r>=0.2?7: r>=0.05?6: 0; });
+}
+function bestAt(key, P){
+  let b = Infinity; for (const [cst, pp] of D.cases[key].front) if (pp <= P*(1+1e-9) && cst < b) b = cst; return b;
+}
+function tgtFromSlider(v){ return Math.pow(10, Math.log10(0.002) + v/100*(Math.log10(0.05)-Math.log10(0.002))); }
+
+function render(){
+  const key = S.caseKey, c = D.cases[key], plan = S.plan;
+  const t0 = performance.now();
+  const P = psys(key, plan), C = cost(key, plan, S.lp);
+  document.getElementById("calc").textContent = "computed in " + (performance.now()-t0).toFixed(0) + " ms";
+  document.getElementById("kP").textContent = fmtP(P);
+  document.getElementById("kPs").textContent = "target " + fmtP(S.target) + (S.div>1 ? " ÷ " + S.div : "");
+  document.getElementById("kC").textContent = C.toFixed(0);
+  const now = plan.filter(a=>a%6>0).length;
+  document.getElementById("kN").textContent = now;
+  document.getElementById("kNs").textContent = "of 24, " + plan.filter(a=>a>=6).length + " re-inspected";
+  const b = bestAt(key, P);
+  document.getElementById("kB").textContent = isFinite(b) ? b.toFixed(0) : "–";
+  document.getElementById("kBs").textContent = isFinite(b) ? "kEUR, " + (C>b ? "your plan +" + (100*(C-b)/b).toFixed(1) + " %" : "your plan is on the front") : "risk below the front";
+  const extra = isFinite(b) ? 100*(C-b)/b : NaN;
+  document.getElementById("verdict").textContent = !isFinite(b) ? "This plan is safer than any plan on the best-known front." :
+    (extra < 3 ? "Within " + Math.max(extra,0).toFixed(1) + " % of the best-known plan of the same risk: the ladder is doing its job." :
+     "This plan costs " + extra.toFixed(0) + " % more than the best-known plan of the same risk.");
+  renderTable(); if (plotOK()) { plotRisk(); plotTower(P); plotFront(P, C); }
+}
+function renderTable(){
+  const c = D.cases[S.caseKey], tb = document.getElementById("planBody");
+  tb.innerHTML = "";
+  c.dets.forEach((d,i)=>{
+    const tr = document.createElement("tr");
+    const sel = document.createElement("select");
+    for (let a=0;a<c.K;a++){ const o=document.createElement("option"); o.value=a; o.textContent = OPT[a%6] + (a>=6?" + re-insp.":""); if (a===S.plan[i]) o.selected=true; sel.appendChild(o); }
+    sel.onchange = e => { S.plan[i] = +e.target.value; render(); };
+    tr.innerHTML = `<td><span class="dot" style="background:${OPTC[S.plan[i]%6]}"></span>${d.name}</td><td>${d.z.toFixed(1)}</td><td>${c.p0[i] < 1e-9 ? '&lt;1e-9' : c.p0[i].toExponential(1)}</td>`;
+    const td = document.createElement("td"); td.appendChild(sel); tr.appendChild(td); tb.appendChild(tr);
+  });
+}
+const LAY = (extra) => Object.assign({paper_bgcolor:"#fff", plot_bgcolor:"#fff", font:{family:"Inter", size:12, color:"#141414"},
+  margin:{l:60,r:20,t:20,b:50}, showlegend:true, legend:{orientation:"h", y:-0.18}}, extra);
+const AX = (t, log, pct) => Object.assign({title:{text:t}, gridcolor:"#ececea", linecolor:"#bdbdbb", zeroline:false, type: log ? "log" : "linear"},
+  log ? {dtick:1, tickformat: pct ? ".1~%" : ".0e"} : {});
+function plotRisk(){
+  const c = D.cases[S.caseKey], T = S.target / S.div;
+  const z = c.dets.map((d,i)=>d.z + (d.kind==="door" && d.name.endsWith("R") ? 0.9 : 0));
+  Plotly.react("riskPlot", [
+    {type:"bar", orientation:"h", x:c.p0, y:z, marker:{color:S.plan.map(a=>OPTC[a%6]), line:{color:"#141414", width:.5}}, name:"weld risk, colour = action", text:c.dets.map(d=>d.name), hovertemplate:"%{text}<br>p0 = %{x:.2e}<extra></extra>"},
+    ...[3,1.5,0.2,0.05].map((m,k)=>({type:"scatter", mode:"lines", x:[m*T,m*T], y:[-2,90], line:{color:"#DE5C8E", width:1, dash:k%2?"dot":"dash"}, name:"r = " + m, showlegend:true}))
+  ], LAY({xaxis:AX("failure probability without action", true, true), yaxis:AX("height [m]")}), {displayModeBar:false, responsive:true});
+}
+function plotTower(P){
+  const c = D.cases[S.caseKey];
+  const tr = [];
+  c.dets.forEach((d,i)=>{
+    const r = 3.0 - 1.06*d.z/87.6, a = S.plan[i];
+    tr.push({type:"scatter", mode:"lines", x:[-r, r], y:[d.z, d.z], line:{color:OPTC[a%6], width:a%6?7:3}, hovertemplate:d.name+"<br>"+OPT[a%6]+(a>=6?" + re-insp.":"")+"<extra></extra>", showlegend:false});
+    if (a>=6) tr.push({type:"scatter", mode:"markers", x:[r+0.6], y:[d.z], marker:{symbol:"triangle-left", color:"#141414", size:7}, showlegend:false, hoverinfo:"skip"});
+  });
+  tr.push({type:"scatter", mode:"lines", x:[-3,-1.94,1.94,3,-3], y:[0,87.6,87.6,0,0], line:{color:"#141414", width:1}, showlegend:false, hoverinfo:"skip"});
+  Plotly.react("towerPlot", tr, LAY({xaxis:Object.assign(AX(""), {visible:false, range:[-6,6]}), yaxis:AX("height [m]"), showlegend:false,
+    annotations:[{x:0, y:93, text:"P<sub>sys</sub> = " + fmtP(P), showarrow:false, font:{family:"JetBrains Mono", size:12}}]}), {displayModeBar:false, responsive:true});
+}
+function plotFront(P, C){
+  const c = D.cases[S.caseKey], key = S.caseKey;
+  const F = c.front.slice().sort((a,b)=>a[0]-b[0]);
+  const Ts = []; for (let v=0; v<=100; v+=4) Ts.push(tgtFromSlider(v));
+  const L = Ts.map(T => { const pl = ladder(key, T); return [cost(key, pl, S.lp), psys(key, pl)]; });
+  Plotly.react("frontPlot", [
+    {x:F.map(f=>f[0]), y:F.map(f=>f[1]), mode:"lines", line:{shape:"hv", color:"#bdbdbb", width:3}, name:"best-known front (paper)"},
+    {x:L.map(f=>f[0]), y:L.map(f=>f[1]), mode:"markers+lines", marker:{color:"#141414", size:5}, line:{color:"#141414", width:1}, name:"risk ladder"},
+    {x:[C], y:[P], mode:"markers", marker:{color:"#DE5C8E", size:13, line:{color:"#141414", width:1}}, name:"your plan"}
+  ], LAY({xaxis:Object.assign(AX("total cost [kEUR]"), {range:[0, 260]}), yaxis:AX("system failure probability, 15 yr", true, true)}), {displayModeBar:false, responsive:true});
+  if (document.getElementById("heroPlot").dataset.done !== key) heroPlot(F, L);
+}
+function heroPlot(F, L){
+  Plotly.react("heroPlot", [
+    {x:F.map(f=>f[0]), y:F.map(f=>f[1]), mode:"lines", line:{shape:"hv", color:"#141414", width:2}, name:"optimized"},
+    {x:L.map(f=>f[0]), y:L.map(f=>f[1]), mode:"markers", marker:{color:"#DE5C8E", size:6}, name:"risk ladder"}
+  ], LAY({margin:{l:55,r:10,t:10,b:45}, xaxis:Object.assign(AX("cost [kEUR]"), {range:[0,220]}), yaxis:AX("tower failure probability", true, true), legend:{x:.55, y:.95}}), {displayModeBar:false, responsive:true, staticPlot:true});
+  document.getElementById("heroPlot").dataset.done = S.caseKey;
+}
+function plotFarm(key){
+  const f = D.farm.F30, pl = f.plans[key];
+  const xs = [], ys = [], zs = [], col = [];
+  const tr = [];
+  const cs = [[0,"#1a9641"],[0.5,"#fee08b"],[1,"#d7191c"]];
+  const lo = Math.log10(Math.min(...pl.P)), hi = Math.log10(Math.max(...pl.P)) + 1e-9;
+  f.pos.forEach((p,t)=>{
+    const v = (Math.log10(Math.max(pl.P[t],0.003))-lo)/(hi-lo);
+    tr.push({type:"scatter3d", mode:"lines", x:[p[0],p[0]], y:[p[1],p[1]], z:[0,8], line:{width:9, color:[v,v], colorscale:cs, cmin:0, cmax:1},
+      hovertemplate:`tower ${t+1}<br>wake multiplier ${f.mult[t].toFixed(2)}<br>P = ${(100*pl.P[t]).toFixed(2)} %${f.low[t]?"<br>low-toughness steel":""}<extra></extra>`, showlegend:false});
+    if (f.low[t]) tr.push({type:"scatter3d", mode:"markers", x:[p[0]], y:[p[1]], z:[0], marker:{symbol:"square", size:5, color:"#141414"}, showlegend:false, hoverinfo:"skip"});
+  });
+  const tv = [0, 0.5, 1].map(v => lo + v*(hi-lo));
+  tr.push({type:"scatter3d", mode:"markers", x:[f.pos[0][0]], y:[f.pos[0][1]], z:[0], showlegend:false, hoverinfo:"skip",
+    marker:{size:0.1, color:[0], colorscale:cs, cmin:0, cmax:1, showscale:true,
+      colorbar:{title:{text:"tower P", side:"right"}, tickvals:[0,0.5,1], ticktext:tv.map(v => (100*Math.pow(10,v)).toFixed(2)+" %"), len:0.6, thickness:12, outlinewidth:0}}});
+  Plotly.react("farmPlot", tr, {paper_bgcolor:"#fff", margin:{l:0,r:0,t:0,b:0}, uirevision:"farm",
+    scene:{bgcolor:"#fbfbf9", xaxis:{title:"", showticklabels:false}, yaxis:{title:"", showticklabels:false}, zaxis:{title:"", showticklabels:false, range:[0,10]}, aspectratio:{x:1.2,y:1.2,z:0.35}, camera:{eye:{x:1.4,y:-1.6,z:0.9}}}},
+    {displayModeBar:false, responsive:true});
+  const P = pl.P.slice().sort((a,b)=>a-b);
+  document.getElementById("farmTab").innerHTML =
+    `<tr><td>Farm cost</td><td><b>${pl.cost.toFixed(0)} kEUR</b></td></tr><tr><td>Expected tower failures E[N]</td><td><b>${pl.EN.toFixed(2)}</b></td></tr>` +
+    `<tr><td>Tower risk, lowest to highest</td><td>${(100*P[0]).toFixed(2)} to ${(100*P[P.length-1]).toFixed(2)} %</td></tr>`;
+}
+function newPlan(){ S.plan = ladder(S.caseKey, S.target/S.div); render(); }
+async function init(){
+  const seg = document.getElementById("caseSeg");
+  Object.entries(D.cases).forEach(([k,c])=>{ const b=document.createElement("button"); b.textContent = k + ": " + c.label; b.dataset.v=k; if (k===S.caseKey) b.className="on"; seg.appendChild(b); });
+  seg.onclick = async e => { const v=e.target.dataset.v; if(!v) return; [...seg.children].forEach(x=>x.classList.toggle("on", x.dataset.v===v)); S.caseKey=v; await loadCase(v); newPlan(); };
+  const tg = document.getElementById("tgt"), tv = document.getElementById("tgtV");
+  const setT = () => { S.target = tgtFromSlider(+tg.value); tv.textContent = fmtP(S.target); };
+  let tm; tg.oninput = () => { setT(); clearTimeout(tm); tm = setTimeout(newPlan, 120); };
+  tg.value = Math.round(100*(Math.log10(0.01)-Math.log10(0.002))/(Math.log10(0.05)-Math.log10(0.002))); setT();
+  const dv = document.getElementById("divSeg"); dv.onclick = e => { const v=e.target.dataset.v; if(!v) return; [...dv.children].forEach(x=>x.classList.toggle("on", x.dataset.v===v)); S.div=+v; newPlan(); };
+  const lp = document.getElementById("lp"), lv = document.getElementById("lpV");
+  const setL = () => { S.lp = +lp.value/100; lv.textContent = S.lp.toFixed(2) + " kEUR/h"; };
+  lp.oninput = () => { setL(); render(); }; setL();
+  const fs = document.getElementById("farmSeg"); fs.onclick = e => { const v=e.target.dataset.v; if(!v) return; [...fs.children].forEach(x=>x.classList.toggle("on", x.dataset.v===v)); if (plotOK()) plotFarm(v); };
+  document.getElementById("dlJ").onclick = () => dl("plan.json", JSON.stringify({case:S.caseKey, target:S.target, P_sys:psys(S.caseKey,S.plan), cost_kEUR:cost(S.caseKey,S.plan,S.lp), plan:D.cases[S.caseKey].dets.map((d,i)=>({weld:d.name, z:d.z, option:OPT[S.plan[i]%6]+(S.plan[i]>=6?" + re-inspection":"")}))}, null, 1));
+  document.getElementById("dlC").onclick = () => dl("plan.csv", "weld,z_m,p0,option\n" + D.cases[S.caseKey].dets.map((d,i)=>`${d.name},${d.z},${D.cases[S.caseKey].p0[i]},${OPT[S.plan[i]%6]}${S.plan[i]>=6?" + re-inspection":""}`).join("\n"));
+  if (!plotOK()) document.getElementById("err").style.display = "block";
+  await loadCase(S.caseKey); newPlan(); if (plotOK()) plotFarm("opt03");
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add("in"); }), {threshold:.08});
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  const navs = [...document.querySelectorAll("nav a")];
+  const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navs.forEach(a => a.classList.toggle("on", a.getAttribute("href")==="#"+e.target.id)); }), {rootMargin:"-40% 0px -55% 0px"});
+  document.querySelectorAll("section[id]").forEach(s => io2.observe(s));
+  window.__ready = true;
+}
+function dl(name, text){ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text])); a.download=name; a.click(); }
+init();
+</script>
+</body>
+</html>

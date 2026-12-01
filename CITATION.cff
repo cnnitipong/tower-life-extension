@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the article."
+title: "tower-life-extension: cost-risk optimization of inspection and retrofit for aging wind turbine towers"
+authors:
+  - family-names: Praphaphankul
+    given-names: Nitipong
+  - family-names: Khosakitchalert
+    given-names: Chavanont
+repository-code: "https://github.com/cnnitipong/tower-life-extension"
+url: "https://nitipong.com/tower-life-extension"
+license: MIT
+preferred-citation:
+  type: article
+  title: "Inspect early, strengthen little: cost–risk optimization of inspection and retrofit for aging wind turbine towers and farms"
+  authors:
+    - family-names: Praphaphankul
+      given-names: Nitipong
+    - family-names: Khosakitchalert
+      given-names: Chavanont
+  journal: "Structures (submitted)"
+  year: 2026

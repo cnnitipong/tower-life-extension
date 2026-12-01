@@ -1,0 +1,8 @@
+numpy==2.5.4
+scipy==1.18.1
+numba==0.68.1
+matplotlib==3.11.2
+openseespy==3.8.0.0
+pymoo==0.6.2
+pillow==13.0.0
+python-docx
