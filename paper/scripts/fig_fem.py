@@ -84,8 +84,8 @@ def draw(ax, zgrid, vals, bounds, cmap, norm, shift=None, outline=False, doors=T
         door = (zz[:, None] > 0.6) & (zz[:, None] < 3.8) & (np.abs(xx[None, :] - xs[:, None]) < 0.8 * RS) & inside
         img[door, :3] = 0.15
     if outline:
-        ax.plot(RS * tower.geometry(zz)[0] / 2, zz, color="0.45", lw=0.5, ls=(0, (3, 2)))
-        ax.plot(-RS * tower.geometry(zz)[0] / 2, zz, color="0.45", lw=0.5, ls=(0, (3, 2)))
+        ax.plot(RS * tower.geometry(zz)[0] / 2, zz, color="0.3", lw=0.6, ls=(0, (3, 2)), zorder=4)
+        ax.plot(-RS * tower.geometry(zz)[0] / 2, zz, color="0.3", lw=0.6, ls=(0, (3, 2)), zorder=4)
     ax.imshow(img, origin="lower", extent=[xx[0], xx[-1], 0, H], aspect="auto", interpolation="bilinear", zorder=2)
     ax.plot(xs + R, zz, color="k", lw=0.45, zorder=3)
     ax.plot(xs - R, zz, color="k", lw=0.45, zorder=3)
@@ -164,6 +164,7 @@ def main():
     # (b, c) mode shapes
     for k, nm_ in ((0, "fem_b_mode1"), (1, "fem_c_mode2")):
         phi = md["phi"][k] / np.abs(md["phi"][k]).max()
+        phi = phi * np.sign(phi[np.argmax(np.abs(phi))])          # largest deflection to the right
         a = np.abs(phi)
         b, cm, nmz = banded(0.0, 1.0)
         panel(nm_, zn, a, b, cm, nmz, f"mode {k + 1}, {md['omega'][k] / 2 / np.pi:.2f} Hz, |u|", "{:.2f}",
@@ -228,11 +229,11 @@ def main():
     for q in zu:
         if (a1[zd == q] >= 6).any():
             r = RS * tower.geometry(q)[0] / 2
-            ax.plot([r + 0.6], [q], marker="<", color="k", ms=3, zorder=5)
+            ax.plot([r + 1.2, r + 4.2], [q, q], color="k", lw=1.0, solid_capstyle="butt", zorder=5)
     ax.set_ylabel("height [m]", fontsize=7.5, labelpad=1)
     used = sorted({int(x % 6) for x in a1})
     hs = [Patch(facecolor=cols[k], edgecolor="k", lw=0.3, label=names[k]) for k in used]
-    hs.append(plt.Line2D([], [], marker="<", ls="", color="k", ms=3, label="re-inspected"))
+    hs.append(plt.Line2D([], [], color="k", lw=1.0, label="re-inspected"))
     fig.legend(handles=hs, loc="lower center", fontsize=6.3, ncol=2, frameon=False, bbox_to_anchor=(0.52, 0.0),
                handlelength=0.9, columnspacing=0.4, handletextpad=0.25)
     fs.save(fig, "fem_l_plan")

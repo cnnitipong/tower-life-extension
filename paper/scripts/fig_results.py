@@ -164,7 +164,7 @@ def fig04():
     ax.set_xscale("log"); ax.set_xlabel(r"exact $P_{sys}$ of front plan")
     ax.set_ylabel("error of risk surrogate [%]")
     ax.set_ylim(-30, 45)
-    ax.legend(loc="lower left", fontsize=6.3, ncol=1)
+    ax.legend(loc="upper left", fontsize=6.3, ncol=1)
     fs.clean(ax); fs.save(fig, "fig04_b")
 
 
@@ -326,7 +326,7 @@ def fig07():
     for inst in INSTS:
         pass
     ax.axhline(0, color="0.5", lw=0.6, ls=":")
-    ax.set_xticks(range(len(groups))); ax.set_xticklabels([g for g, _ in groups], fontsize=6.5, rotation=20)
+    ax.set_xticks(range(len(groups))); ax.set_xticklabels([g.replace(" ", "\n") for g, _ in groups], fontsize=6.8)
     ax.set_ylabel("extra cost vs optimized plans [%]")
     ax.legend(handles=[Line2D([], [], marker="o", ls="", mfc="white", mec="k", ms=3, label="risk-ladder rule"),
                        Line2D([], [], marker="s", ls="", color="0.45", ms=3,
@@ -366,10 +366,14 @@ def fig08():
     for t in range(len(pos)):
         ax.text(pos[t, 0], pos[t, 1], str(d["members"][t]), ha="center", va="center", fontsize=5.5,
                 color="w" if m[t] > 0.86 else "k")
-    th = np.deg2rad(210.0); c0 = pos.min(0) + np.array([3, 2])
-    ax.annotate("", xy=c0 - 6 * np.array([np.sin(th), np.cos(th)]), xytext=c0,
-                arrowprops=dict(arrowstyle="-|>", lw=0.8, color="k", mutation_scale=10))
-    ax.text(c0[0] - 2.0, c0[1] - 3.2, "wind from 210°", fontsize=7)
+    th = np.deg2rad(210.0)
+    lo, hi = pos.min(0), pos.max(0)
+    tail = np.array([lo[0] - 0.8, lo[1] - 3.9])                       # free lower-left corner
+    tip = tail - 4.5 * np.array([np.sin(th), np.cos(th)])              # wind blows towards 30 deg
+    ax.annotate("", xy=tip, xytext=tail, arrowprops=dict(arrowstyle="-|>", lw=0.8, color="k", mutation_scale=9,
+                                                         shrinkA=0, shrinkB=0))
+    ax.text(tip[0] + 0.7, 0.5 * (tip[1] + tail[1]), "wind\nfrom 210°", fontsize=7, va="center", linespacing=1.1)
+    ax.set_xlim(lo[0] - 2.2, hi[0] + 2.0); ax.set_ylim(lo[1] - 4.6, hi[1] + 2.0)
     ax.set_aspect("equal"); ax.set_xticks([]); ax.set_yticks([])
     for sp in ax.spines.values():
         sp.set_linewidth(0.4)
@@ -378,7 +382,7 @@ def fig08():
     fs.save(fig, "fig08_a")
 
     fig, ax = plt.subplots(figsize=(fs.HALF, 2.7))
-    sty = [("k", "-", 1.4), ("0.45", "--", 1.1), ("0.25", ":", 1.4), ("0.6", "-.", 1.1), ("0.3", (0, (1, 3)), 1.2)]
+    sty = [("k", "-", 1.4), ("0.55", "--", 1.1), ("k", "-", 0.8), ("0.4", "-.", 1.0), ("k", ":", 1.4)]
     lab = {"farm optimum": "farm optimum", "uniform P target": "same tower $P_f$ target",
            "tower by tower": "each tower planned alone", "same plan, all towers": "worst-class plan copied",
            "best rule, all towers": "best rule on every tower"}
