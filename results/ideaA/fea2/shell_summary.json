@@ -1,0 +1,161 @@
+{
+ "M1": {
+  "n_shells": 32062,
+  "n_quads": 31894,
+  "n_tris": 168,
+  "n_dof": 196332,
+  "f_fore_aft_Hz": [
+   0.33341279220953207,
+   2.9684998951849777
+  ],
+  "f_beam_Hz": [
+   0.33617336768937944,
+   3.07278552702756
+  ],
+  "t_total_s": 227.20305109024048,
+  "framed": {
+   "scf_base": 1.555177267160281,
+   "scf_base_tension_side": 1.555177267160281,
+   "scf_base_below_door": 0.6808415181568236,
+   "scf_girth": 1.0347445660224244,
+   "scf_flange_29": 1.401567858627699,
+   "scf_flange_58": 1.4794234705234661,
+   "scf_door_tangential_max": 1.4674105907789954,
+   "scf_door_tangential_at": {
+    "s": 0.5964334571148778,
+    "z": 3.546121638120538,
+    "ang": 66.10304350209326
+   },
+   "scf_door_vertical_max": 2.4555665945064726,
+   "scf_door_side_mid": 1.1893936906299698,
+   "top_disp_m": -0.9060734961730534,
+   "membrane_over_beam_tension_side": [
+    1.0036813290599949,
+    1.0211481382710879
+   ],
+   "membrane_over_beam_door_side": [
+    0.9528091126558305,
+    1.0145555507662036
+   ]
+  },
+  "unframed": {
+   "scf_base": 1.5797066847622592,
+   "scf_base_tension_side": 1.5797066847622592,
+   "scf_base_below_door": 0.1602912233995845,
+   "scf_girth": 1.0504319724124629,
+   "scf_flange_29": 1.4195496915340569,
+   "scf_flange_58": 1.4755667569941209,
+   "scf_door_tangential_max": 3.170752878784388,
+   "scf_door_tangential_at": {
+    "s": 0.5964334571148778,
+    "z": 3.546121638120538,
+    "ang": 66.10304350209326
+   },
+   "scf_door_vertical_max": 3.033384140512769,
+   "scf_door_side_mid": 1.8339148336630444,
+   "top_disp_m": -0.9156479132943222,
+   "membrane_over_beam_tension_side": [
+    1.0054974051298582,
+    1.0360174817926777
+   ],
+   "membrane_over_beam_door_side": [
+    0.8820337443329846,
+    1.019408507765387
+   ]
+  },
+  "verify": {
+   "scipy_vs_ops": 4.6301819024755225e-08,
+   "top_disp_shell": -0.9060734961730534,
+   "top_disp_beam": -0.892282368893643,
+   "N11_disp_vs_ops": 1.0000028929596794
+  }
+ },
+ "M2": {
+  "n_shells": 54327,
+  "n_quads": 54167,
+  "n_tris": 160,
+  "n_dof": 331830,
+  "f_fore_aft_Hz": [
+   0.3335498636596415,
+   2.97020527040463
+  ],
+  "f_beam_Hz": [
+   0.33617336768937944,
+   3.07278552702756
+  ],
+  "t_total_s": 283.98999667167664,
+  "framed": {
+   "scf_base": 1.5690965838907065,
+   "scf_base_tension_side": 1.5690965838907065,
+   "scf_base_below_door": 0.6822371352454051,
+   "scf_girth": 1.038100677584457,
+   "scf_flange_29": 1.4255628180199886,
+   "scf_flange_58": 1.4442833818139351,
+   "scf_door_tangential_max": 1.5076719215739711,
+   "scf_door_tangential_at": {
+    "s": 0.5964334571148778,
+    "z": 3.546121638120538,
+    "ang": 66.10304350209326
+   },
+   "scf_door_vertical_max": 2.456531416441729,
+   "scf_door_side_mid": 1.1889299416516623,
+   "top_disp_m": -0.9052507112727294,
+   "membrane_over_beam_tension_side": [
+    0.992643091322462,
+    1.0140945059153077
+   ],
+   "membrane_over_beam_door_side": [
+    0.9517135837015522,
+    1.0106700512162738
+   ]
+  },
+  "unframed": {
+   "scf_base": 1.59385099685302,
+   "scf_base_tension_side": 1.59385099685302,
+   "scf_base_below_door": 0.15753373356249836,
+   "scf_girth": 1.053850465722075,
+   "scf_flange_29": 1.4425703325338848,
+   "scf_flange_58": 1.4447846967517595,
+   "scf_door_tangential_max": 3.1461800318855446,
+   "scf_door_tangential_at": {
+    "s": -0.5964334571148779,
+    "z": 3.546121638120538,
+    "ang": 113.89695649790676
+   },
+   "scf_door_vertical_max": 3.041168583062229,
+   "scf_door_side_mid": 1.8352308229268572,
+   "top_disp_m": -0.9148168125787925,
+   "membrane_over_beam_tension_side": [
+    0.9872877773582055,
+    1.028867633796136
+   ],
+   "membrane_over_beam_door_side": [
+    0.8803841399291347,
+    1.0189648865653884
+   ]
+  },
+  "verify": {
+   "scipy_vs_ops": 9.851561353091625e-08,
+   "top_disp_shell": -0.9052507112727294,
+   "top_disp_beam": -0.892282368893643,
+   "N11_disp_vs_ops": 1.000001983830504
+  }
+ },
+ "mesh_check_M1_vs_M2": {
+  "f1": -0.00041094740260277175,
+  "f2": -0.000574160727759991,
+  "scf_base": -0.008870911372397067,
+  "scf_girth": -0.003232934564537546,
+  "scf_flange_29": -0.016831920059206563,
+  "scf_flange_58": 0.024330466688190455,
+  "scf_door_tangential_max": -0.026704304974350078,
+  "scf_door_vertical_max": -0.0003927578246298298,
+  "scf_door_unframed": 0.007810375328113924
+ },
+ "assumed_scf": {
+  "base": 1.15,
+  "door": 1.6,
+  "girth": 1.1,
+  "flange": 1.2
+ }
+}

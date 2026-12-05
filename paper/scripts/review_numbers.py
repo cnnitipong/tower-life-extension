@@ -33,19 +33,23 @@ def nofes():
     return out
 
 
-def main():
-    res = {}
-    for s in SC:
+def main(only=None):
+    fo = os.path.join(DATA, "review_numbers.json")
+    res = json.load(open(fo)) if only else {}
+    for s in (only or SC):
         o, _ = single(s)
         res[s] = {k: o[k] for k in KEEP if k in o}
         res[s]["plan1"].pop("A", None)
         print(s, "Pnone", round(100 * o["P_none"], 2), "c1", round(o["cost_at"]["0.01"], 1),
               "c1nr", round(o["cost_at_noreinsp"]["0.01"], 1), "reinsp", o["reinsp_saving"]["median"],
               "top3", round(o["top3_share"], 2), "plan1", {k: v for k, v in o["plan1"].items()}, flush=True)
-    res["A24u|nofes"] = nofes()
-    print("nofes", res["A24u|nofes"], flush=True)
-    json.dump(res, open(os.path.join(DATA, "review_numbers.json"), "w"), indent=1)
+    if not only:
+        res["A24u|nofes"] = nofes()
+        print("nofes", res["A24u|nofes"], flush=True)
+    json.dump(res, open(fo, "w"), indent=1)
 
 
 if __name__ == "__main__":
-    main()
+    # with arguments: only these scenarios, merged into the existing file (second review round:
+    # "A24u|corr=2" "A24L|corr=2" "A24u|scf_door_fix=2.27" "A24u|scf_door=2.27" "A24u|scf_fe=1")
+    main(sys.argv[1:] or None)

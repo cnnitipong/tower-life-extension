@@ -1,0 +1,357 @@
+{
+ "shell": {
+  "M1": {
+   "n_shells": 32062,
+   "n_quads": 31894,
+   "n_tris": 168,
+   "n_dof": 196332,
+   "f_fore_aft_Hz": [
+    0.33341279220953207,
+    2.9684998951849777
+   ],
+   "f_beam_Hz": [
+    0.33617336768937944,
+    3.07278552702756
+   ],
+   "t_total_s": 227.20305109024048,
+   "framed": {
+    "scf_base": 1.555177267160281,
+    "scf_base_tension_side": 1.555177267160281,
+    "scf_base_below_door": 0.6808415181568236,
+    "scf_girth": 1.0347445660224244,
+    "scf_flange_29": 1.401567858627699,
+    "scf_flange_58": 1.4794234705234661,
+    "scf_door_tangential_max": 1.4674105907789954,
+    "scf_door_tangential_at": {
+     "s": 0.5964334571148778,
+     "z": 3.546121638120538,
+     "ang": 66.10304350209326
+    },
+    "scf_door_vertical_max": 2.4555665945064726,
+    "scf_door_side_mid": 1.1893936906299698,
+    "top_disp_m": -0.9060734961730534,
+    "membrane_over_beam_tension_side": [
+     1.0036813290599949,
+     1.0211481382710879
+    ],
+    "membrane_over_beam_door_side": [
+     0.9528091126558305,
+     1.0145555507662036
+    ]
+   },
+   "unframed": {
+    "scf_base": 1.5797066847622592,
+    "scf_base_tension_side": 1.5797066847622592,
+    "scf_base_below_door": 0.1602912233995845,
+    "scf_girth": 1.0504319724124629,
+    "scf_flange_29": 1.4195496915340569,
+    "scf_flange_58": 1.4755667569941209,
+    "scf_door_tangential_max": 3.170752878784388,
+    "scf_door_tangential_at": {
+     "s": 0.5964334571148778,
+     "z": 3.546121638120538,
+     "ang": 66.10304350209326
+    },
+    "scf_door_vertical_max": 3.033384140512769,
+    "scf_door_side_mid": 1.8339148336630444,
+    "top_disp_m": -0.9156479132943222,
+    "membrane_over_beam_tension_side": [
+     1.0054974051298582,
+     1.0360174817926777
+    ],
+    "membrane_over_beam_door_side": [
+     0.8820337443329846,
+     1.019408507765387
+    ]
+   },
+   "verify": {
+    "scipy_vs_ops": 4.6301819024755225e-08,
+    "top_disp_shell": -0.9060734961730534,
+    "top_disp_beam": -0.892282368893643,
+    "N11_disp_vs_ops": 1.0000028929596794
+   }
+  },
+  "M2": {
+   "n_shells": 54327,
+   "n_quads": 54167,
+   "n_tris": 160,
+   "n_dof": 331830,
+   "f_fore_aft_Hz": [
+    0.3335498636596415,
+    2.97020527040463
+   ],
+   "f_beam_Hz": [
+    0.33617336768937944,
+    3.07278552702756
+   ],
+   "t_total_s": 283.98999667167664,
+   "framed": {
+    "scf_base": 1.5690965838907065,
+    "scf_base_tension_side": 1.5690965838907065,
+    "scf_base_below_door": 0.6822371352454051,
+    "scf_girth": 1.038100677584457,
+    "scf_flange_29": 1.4255628180199886,
+    "scf_flange_58": 1.4442833818139351,
+    "scf_door_tangential_max": 1.5076719215739711,
+    "scf_door_tangential_at": {
+     "s": 0.5964334571148778,
+     "z": 3.546121638120538,
+     "ang": 66.10304350209326
+    },
+    "scf_door_vertical_max": 2.456531416441729,
+    "scf_door_side_mid": 1.1889299416516623,
+    "top_disp_m": -0.9052507112727294,
+    "membrane_over_beam_tension_side": [
+     0.992643091322462,
+     1.0140945059153077
+    ],
+    "membrane_over_beam_door_side": [
+     0.9517135837015522,
+     1.0106700512162738
+    ]
+   },
+   "unframed": {
+    "scf_base": 1.59385099685302,
+    "scf_base_tension_side": 1.59385099685302,
+    "scf_base_below_door": 0.15753373356249836,
+    "scf_girth": 1.053850465722075,
+    "scf_flange_29": 1.4425703325338848,
+    "scf_flange_58": 1.4447846967517595,
+    "scf_door_tangential_max": 3.1461800318855446,
+    "scf_door_tangential_at": {
+     "s": -0.5964334571148779,
+     "z": 3.546121638120538,
+     "ang": 113.89695649790676
+    },
+    "scf_door_vertical_max": 3.041168583062229,
+    "scf_door_side_mid": 1.8352308229268572,
+    "top_disp_m": -0.9148168125787925,
+    "membrane_over_beam_tension_side": [
+     0.9872877773582055,
+     1.028867633796136
+    ],
+    "membrane_over_beam_door_side": [
+     0.8803841399291347,
+     1.0189648865653884
+    ]
+   },
+   "verify": {
+    "scipy_vs_ops": 9.851561353091625e-08,
+    "top_disp_shell": -0.9052507112727294,
+    "top_disp_beam": -0.892282368893643,
+    "N11_disp_vs_ops": 1.000001983830504
+   }
+  },
+  "mesh_check_M1_vs_M2": {
+   "f1": -0.00041094740260277175,
+   "f2": -0.000574160727759991,
+   "scf_base": -0.008870911372397067,
+   "scf_girth": -0.003232934564537546,
+   "scf_flange_29": -0.016831920059206563,
+   "scf_flange_58": 0.024330466688190455,
+   "scf_door_tangential_max": -0.026704304974350078,
+   "scf_door_vertical_max": -0.0003927578246298298,
+   "scf_door_unframed": 0.007810375328113924
+  },
+  "assumed_scf": {
+   "base": 1.15,
+   "door": 1.6,
+   "girth": 1.1,
+   "flange": 1.2
+  }
+ },
+ "buckling": {
+  "lba": {
+   "M1_framed": {
+    "lam1": 7.577471435762385,
+    "lam": [
+     7.577471435762385,
+     8.93503933452499,
+     9.13165804379814
+    ],
+    "lam_proportional": [
+     7.084889745207503
+    ],
+    "mode_peak": {
+     "z": 3.5926861972296535,
+     "theta_deg": -162.31730784523532,
+     "dist_from_door_deg": 17.68269215476465
+    },
+    "n_shells": 32062,
+    "sigma_cr_MPa": 1072.9658933672772,
+    "ratio_to_classical": 0.7187566404763303
+   },
+   "M1_framed_thin0.9": {
+    "lam1": 6.2661084302154855,
+    "lam": [
+     6.2661084302154855,
+     7.738988007745782,
+     7.922891965200552
+    ],
+    "lam_proportional": [
+     5.89039060985469
+    ],
+    "mode_peak": {
+     "z": 3.5926861972296535,
+     "theta_deg": -162.31730784523532,
+     "dist_from_door_deg": 17.68269215476465
+    },
+    "n_shells": 32062,
+    "sigma_cr_MPa": 1023.6498766176574,
+    "ratio_to_classical": 0.7197317509353665
+   },
+   "M1_unframed": {
+    "lam1": 1.7299983787006505,
+    "lam": [
+     1.7299983787006505,
+     1.7532784429786314,
+     2.000998678380912
+    ],
+    "lam_proportional": [
+     1.6786546449184858
+    ],
+    "mode_peak": {
+     "z": 2.360273993154948,
+     "theta_deg": -168.3619872218991,
+     "dist_from_door_deg": 11.638012778100888
+    },
+    "n_shells": 32062,
+    "sigma_cr_MPa": 281.8963942551715,
+    "ratio_to_classical": 0.18988754108503333
+   },
+   "M2_framed": {
+    "lam1": 7.560333146617747,
+    "lam": [
+     7.560333146617747,
+     8.90612948992656,
+     9.101402523137692
+    ],
+    "lam_proportional": [
+     7.068910855681441
+    ],
+    "mode_peak": {
+     "z": 3.6348470382184246,
+     "theta_deg": -162.18298266532085,
+     "dist_from_door_deg": 17.817017334679132
+    },
+    "n_shells": 54327,
+    "sigma_cr_MPa": 1073.136244625995,
+    "ratio_to_classical": 0.7189617138617992
+   }
+  },
+  "gmnia": {
+   "M1_framed": {
+    "lam_peak": 2.1246421393412707,
+    "ux_peak_m": -2.025507667166353,
+    "status": "no convergence (step < 0.1 mm)",
+    "steps": 21,
+    "peak_passed": false,
+    "lower_bound": true,
+    "imperfection": {
+     "t": 0.034839999999999996,
+     "r": 2.938985058997443,
+     "l_g": 1.2799639960903333,
+     "dw1": 0.020479423937445333,
+     "dw2": 0.013935999999999999,
+     "amplitude": 0.020479423937445333,
+     "z_peak": 3.5926861972296535
+    },
+    "lam_LBA": 7.577471435762385,
+    "knockdown": 0.28038933004931954
+   },
+   "M1_framed_thin0.9": {
+    "lam_peak": 1.8806,
+    "ux_peak_m": -2.0,
+    "status": "stopped before the peak (solver slowdown); lower bound",
+    "steps": 27,
+    "peak_passed": false,
+    "lower_bound": true,
+    "imperfection": {
+     "t": 0.031355999999999995,
+     "r": 2.938985058997443,
+     "l_g": 1.2142804651968921,
+     "dw1": 0.019428487443150275,
+     "dw2": 0.012542399999999997,
+     "amplitude": 0.019428487443150275,
+     "z_peak": 3.5926861972296535
+    },
+    "lam_LBA": 6.2661084302154855,
+    "knockdown": 0.30012247967680444
+   },
+   "M1_unframed": {
+    "lam_peak": 1.672,
+    "ux_peak_m": -1.626,
+    "status": "stopped before the peak (solver slowdown); lower bound",
+    "steps": 17,
+    "peak_passed": false,
+    "lower_bound": true,
+    "imperfection": {
+     "t": 0.034839999999999996,
+     "r": 2.9538949956855527,
+     "l_g": 1.2832066187465503,
+     "dw1": 0.020531305899944806,
+     "dw2": 0.013935999999999999,
+     "amplitude": 0.020531305899944806,
+     "z_peak": 2.360273993154948
+    },
+    "lam_LBA": 1.7299983787006505,
+    "knockdown": 0.966474894187929
+   }
+  },
+  "note": "lam = load factor on the 50-yr storm hub force with gravity held constant; the storm alone gives 0.40 f_y bending stress at the base, so lam = 2.5 is first yield in beam theory.",
+  "mesh_check_lba_M1_vs_M2": 0.002266869569405916
+ },
+ "welds": {
+  "girth": {
+   "Kw": {
+    "e0_a": 2.25156872049413,
+    "e0_b": 2.2426188338375135,
+    "e0.1_a": 3.405842429275755,
+    "e0.1_b": 3.3628866931558603
+   },
+   "mesh_change_aligned": -0.003974956027392396,
+   "Kw_design": 3.3628866931558603,
+   "FAT_nominal": 71.0,
+   "SCF_assumed": 1.1,
+   "SCF_eq_ENS": 1.0611775787291826
+  },
+  "door": {
+   "hs_p1_max": 2.175538025425457,
+   "at": {
+    "s": 1480.0,
+    "x": 547.6006844729035,
+    "y": 1469.3927420185105,
+    "region": "corner",
+    "hs_perp": 0.7592774094735162,
+    "hs_par": 0.9944814754710734,
+    "hs_p1": 2.175538025425457
+   },
+   "hs_par_side_mid": 1.2309988560113654,
+   "Kw": {
+    "at_max": 5.677707262083082,
+    "side_mid": 1.2422097735700506
+   },
+   "Kw_bar_toe": {
+    "at_max": 4.76257298236538,
+    "side_mid": 1.2612130306087572
+   },
+   "Kw_over_hs": {
+    "at_max": 2.6097945408114516,
+    "side_mid": 1.0089261422870086
+   },
+   "FAT_nominal": 90.0,
+   "SCF_assumed": 1.6,
+   "SCF_eq_ENS": 2.271082904833233
+  }
+ },
+ "figures": [
+  "fea2_door_hotspot_scan.pdf",
+  "fea2_door_stress_M1_framed.pdf",
+  "fea2_door_stress_M1_unframed.pdf",
+  "fea2_gmnia_curves.pdf",
+  "fea2_lba_mode_M1_framed.pdf",
+  "fea2_notch_door_sub_s1480.pdf",
+  "fea2_notch_door_sub_s15.pdf",
+  "fea2_notch_girth.pdf"
+ ]
+}

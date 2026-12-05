@@ -1,0 +1,141 @@
+{
+ "lba": {
+  "M1_framed": {
+   "lam1": 7.577471435762385,
+   "lam": [
+    7.577471435762385,
+    8.93503933452499,
+    9.13165804379814
+   ],
+   "lam_proportional": [
+    7.084889745207503
+   ],
+   "mode_peak": {
+    "z": 3.5926861972296535,
+    "theta_deg": -162.31730784523532,
+    "dist_from_door_deg": 17.68269215476465
+   },
+   "n_shells": 32062,
+   "sigma_cr_MPa": 1072.9658933672772,
+   "ratio_to_classical": 0.7187566404763303
+  },
+  "M1_framed_thin0.9": {
+   "lam1": 6.2661084302154855,
+   "lam": [
+    6.2661084302154855,
+    7.738988007745782,
+    7.922891965200552
+   ],
+   "lam_proportional": [
+    5.89039060985469
+   ],
+   "mode_peak": {
+    "z": 3.5926861972296535,
+    "theta_deg": -162.31730784523532,
+    "dist_from_door_deg": 17.68269215476465
+   },
+   "n_shells": 32062,
+   "sigma_cr_MPa": 1023.6498766176574,
+   "ratio_to_classical": 0.7197317509353665
+  },
+  "M1_unframed": {
+   "lam1": 1.7299983787006505,
+   "lam": [
+    1.7299983787006505,
+    1.7532784429786314,
+    2.000998678380912
+   ],
+   "lam_proportional": [
+    1.6786546449184858
+   ],
+   "mode_peak": {
+    "z": 2.360273993154948,
+    "theta_deg": -168.3619872218991,
+    "dist_from_door_deg": 11.638012778100888
+   },
+   "n_shells": 32062,
+   "sigma_cr_MPa": 281.8963942551715,
+   "ratio_to_classical": 0.18988754108503333
+  },
+  "M2_framed": {
+   "lam1": 7.560333146617747,
+   "lam": [
+    7.560333146617747,
+    8.90612948992656,
+    9.101402523137692
+   ],
+   "lam_proportional": [
+    7.068910855681441
+   ],
+   "mode_peak": {
+    "z": 3.6348470382184246,
+    "theta_deg": -162.18298266532085,
+    "dist_from_door_deg": 17.817017334679132
+   },
+   "n_shells": 54327,
+   "sigma_cr_MPa": 1073.136244625995,
+   "ratio_to_classical": 0.7189617138617992
+  }
+ },
+ "gmnia": {
+  "M1_framed": {
+   "lam_peak": 2.1246421393412707,
+   "ux_peak_m": -2.025507667166353,
+   "status": "no convergence (step < 0.1 mm)",
+   "steps": 21,
+   "peak_passed": false,
+   "lower_bound": true,
+   "imperfection": {
+    "t": 0.034839999999999996,
+    "r": 2.938985058997443,
+    "l_g": 1.2799639960903333,
+    "dw1": 0.020479423937445333,
+    "dw2": 0.013935999999999999,
+    "amplitude": 0.020479423937445333,
+    "z_peak": 3.5926861972296535
+   },
+   "lam_LBA": 7.577471435762385,
+   "knockdown": 0.28038933004931954
+  },
+  "M1_framed_thin0.9": {
+   "lam_peak": 1.8806,
+   "ux_peak_m": -2.0,
+   "status": "stopped before the peak (solver slowdown); lower bound",
+   "steps": 27,
+   "peak_passed": false,
+   "lower_bound": true,
+   "imperfection": {
+    "t": 0.031355999999999995,
+    "r": 2.938985058997443,
+    "l_g": 1.2142804651968921,
+    "dw1": 0.019428487443150275,
+    "dw2": 0.012542399999999997,
+    "amplitude": 0.019428487443150275,
+    "z_peak": 3.5926861972296535
+   },
+   "lam_LBA": 6.2661084302154855,
+   "knockdown": 0.30012247967680444
+  },
+  "M1_unframed": {
+   "lam_peak": 1.672,
+   "ux_peak_m": -1.626,
+   "status": "stopped before the peak (solver slowdown); lower bound",
+   "steps": 17,
+   "peak_passed": false,
+   "lower_bound": true,
+   "imperfection": {
+    "t": 0.034839999999999996,
+    "r": 2.9538949956855527,
+    "l_g": 1.2832066187465503,
+    "dw1": 0.020531305899944806,
+    "dw2": 0.013935999999999999,
+    "amplitude": 0.020531305899944806,
+    "z_peak": 2.360273993154948
+   },
+   "lam_LBA": 1.7299983787006505,
+   "knockdown": 0.966474894187929
+  }
+ },
+ "note": "lam = load factor on the 50-yr storm hub force with gravity held constant; the storm alone gives 0.40 f_y bending stress at the base, so lam = 2.5 is first yield in beam theory.",
+ "mesh_check_lba_M1_vs_M2": 0.002266869569405916
+}

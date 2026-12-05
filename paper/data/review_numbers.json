@@ -661,5 +661,341 @@
    "min": -2.5486492544120165,
    "max": 52.59094759337692
   }
+ },
+ "A24u|scf_fe=1": {
+  "P_none": 0.7648176817024306,
+  "Pmin": 0.032125741316140974,
+  "Pmin_noreinsp": 0.05610610921634558,
+  "cost_at": {
+   "0.005": Infinity,
+   "0.01": Infinity,
+   "0.02": Infinity,
+   "0.05": 22.933690997806153
+  },
+  "cost_at_noreinsp": {
+   "0.005": Infinity,
+   "0.01": Infinity,
+   "0.02": Infinity,
+   "0.05": Infinity
+  },
+  "reinsp_saving": {
+   "median": 2.12138127865951,
+   "min": 0.0,
+   "max": 52.59540942877728
+  },
+  "top3_share": 0.9946666807234517,
+  "top3_names": [
+   "door edge R",
+   "door edge L",
+   "base flange"
+  ],
+  "ladder": {
+   "median": 0.0,
+   "p90": 0.0,
+   "max": 0.0,
+   "n": 2,
+   "median_practical": null
+  },
+  "ladder_P_over_target": {
+   "min": 1.2870953763199156,
+   "max": 10.880877008049227
+  },
+  "plan1": {
+   "cost": 351.2260444814458,
+   "P": 0.032125741316140974,
+   "none": 0,
+   "inspect_now": 24,
+   "hfmi": 0,
+   "fesma": 23,
+   "reinsp": 24,
+   "reinsp_only": 0,
+   "z_max_action": 83.22
+  },
+  "best_family": null,
+  "best_family_practical": {
+   "median": null,
+   "min": null,
+   "max": null
+  }
+ },
+ "A24u|scf_door=2.27": {
+  "P_none": 0.20125409172763029,
+  "Pmin": 0.0075747004271718675,
+  "Pmin_noreinsp": 0.010574910610922202,
+  "cost_at": {
+   "0.005": Infinity,
+   "0.01": 20.0873,
+   "0.02": 18.28,
+   "0.05": 4.130400000000001
+  },
+  "cost_at_noreinsp": {
+   "0.005": Infinity,
+   "0.01": Infinity,
+   "0.02": 18.28,
+   "0.05": 4.130400000000001
+  },
+  "reinsp_saving": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 61.67161495927873
+  },
+  "top3_share": 0.9995747498122013,
+  "top3_names": [
+   "door edge R",
+   "door edge L",
+   "base flange"
+  ],
+  "ladder": {
+   "median": -1.2515669515669496,
+   "p90": -0.2503133903133899,
+   "max": 0.0,
+   "n": 2,
+   "median_practical": null
+  },
+  "ladder_P_over_target": {
+   "min": 0.258129587930488,
+   "max": 2.58129587930488
+  },
+  "plan1": {
+   "cost": 20.0873,
+   "P": 0.009157695086754626,
+   "none": 22,
+   "inspect_now": 2,
+   "hfmi": 0,
+   "fesma": 2,
+   "reinsp": 1,
+   "reinsp_only": 0,
+   "z_max_action": 2.2
+  },
+  "best_family": "insp+HFMI top-k +re-insp",
+  "best_family_practical": {
+   "median": null,
+   "min": null,
+   "max": null
+  }
+ },
+ "A24u|scf_fe=2": {
+  "P_none": 0.20129662188119826,
+  "Pmin": 0.007575089941816391,
+  "Pmin_noreinsp": 0.010576904900877293,
+  "cost_at": {
+   "0.005": Infinity,
+   "0.01": 20.0873,
+   "0.02": 18.28,
+   "0.05": 4.130400000000001
+  },
+  "cost_at_noreinsp": {
+   "0.005": Infinity,
+   "0.01": Infinity,
+   "0.02": 18.28,
+   "0.05": 4.130400000000001
+  },
+  "reinsp_saving": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 61.67161495927873
+  },
+  "top3_share": 0.9998597837919915,
+  "top3_names": [
+   "door edge R",
+   "door edge L",
+   "base flange"
+  ],
+  "ladder": {
+   "median": -1.2515669515669496,
+   "p90": -0.2503133903133899,
+   "max": 0.0,
+   "n": 2,
+   "median_practical": null
+  },
+  "ladder_P_over_target": {
+   "min": 0.26357119937795404,
+   "max": 2.558448994529038
+  },
+  "plan1": {
+   "cost": 20.0873,
+   "P": 0.009319327770489117,
+   "none": 22,
+   "inspect_now": 2,
+   "hfmi": 0,
+   "fesma": 2,
+   "reinsp": 1,
+   "reinsp_only": 0,
+   "z_max_action": 2.2
+  },
+  "best_family": "insp+HFMI top-k +re-insp",
+  "best_family_practical": {
+   "median": null,
+   "min": null,
+   "max": null
+  }
+ },
+ "A24u|scf_door_fix=2.27": {
+  "P_none": 0.7644861518983745,
+  "Pmin": 0.03210476428646436,
+  "Pmin_noreinsp": 0.05602811547699556,
+  "cost_at": {
+   "0.005": Infinity,
+   "0.01": Infinity,
+   "0.02": Infinity,
+   "0.05": 22.933690997806153
+  },
+  "cost_at_noreinsp": {
+   "0.005": Infinity,
+   "0.01": Infinity,
+   "0.02": Infinity,
+   "0.05": Infinity
+  },
+  "reinsp_saving": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 66.56192311093454
+  },
+  "top3_share": 0.9873154565181633,
+  "top3_names": [
+   "door edge R",
+   "door edge L",
+   "base flange"
+  ],
+  "ladder": {
+   "median": -3.402787833992578,
+   "p90": 0.0,
+   "max": 0.0,
+   "n": 5,
+   "median_practical": null
+  },
+  "ladder_P_over_target": {
+   "min": 1.2865188202855409,
+   "max": 11.036670387899562
+  },
+  "plan1": {
+   "cost": 351.22604448144585,
+   "P": 0.03210476428646436,
+   "none": 0,
+   "inspect_now": 24,
+   "hfmi": 0,
+   "fesma": 23,
+   "reinsp": 24,
+   "reinsp_only": 0,
+   "z_max_action": 83.22
+  },
+  "best_family": "insp+Fe-SMA top-k +re-insp",
+  "best_family_practical": {
+   "median": null,
+   "min": null,
+   "max": null
+  }
+ },
+ "A24u|corr=2": {
+  "P_none": 0.2802915128835323,
+  "Pmin": 0.0034034483726570496,
+  "Pmin_noreinsp": 0.00991776781055812,
+  "cost_at": {
+   "0.005": 166.62367595033632,
+   "0.01": 107.97044343868816,
+   "0.02": 71.06273373962574,
+   "0.05": 36.10051131981282
+  },
+  "cost_at_noreinsp": {
+   "0.005": Infinity,
+   "0.01": 218.4664754696123,
+   "0.02": 121.35563365970305,
+   "0.05": 54.167947563345955
+  },
+  "reinsp_saving": {
+   "median": 37.350779125539745,
+   "min": 9.393952711703372,
+   "max": 48.25249924569411
+  },
+  "top3_share": 0.6414049588293905,
+  "top3_names": [
+   "door edge R",
+   "door edge L",
+   "base flange"
+  ],
+  "ladder": {
+   "median": -2.387587793190087,
+   "p90": -0.06771677622704657,
+   "max": 3.4426484090096094,
+   "n": 26,
+   "median_practical": -3.0736921597397115
+  },
+  "ladder_P_over_target": {
+   "min": 0.5861495064537253,
+   "max": 1.455143236167354
+  },
+  "plan1": {
+   "cost": 107.97044343868816,
+   "P": 0.009606545020928201,
+   "none": 7,
+   "inspect_now": 14,
+   "hfmi": 4,
+   "fesma": 4,
+   "reinsp": 17,
+   "reinsp_only": 3,
+   "z_max_action": 58.4
+  },
+  "best_family": "Fe-SMA top-k, inspect rest +re-insp",
+  "best_family_practical": {
+   "median": 18.908411893495227,
+   "min": 3.75417309129218,
+   "max": 40.27088222867172
+  }
+ },
+ "A24L|corr=2": {
+  "P_none": 0.3390165521449898,
+  "Pmin": 0.007335165977913984,
+  "Pmin_noreinsp": 0.015859712910101513,
+  "cost_at": {
+   "0.005": Infinity,
+   "0.01": 165.07667415356894,
+   "0.02": 96.96332675884847,
+   "0.05": 53.83191439147056
+  },
+  "cost_at_noreinsp": {
+   "0.005": Infinity,
+   "0.01": Infinity,
+   "0.02": 166.50302552946536,
+   "0.05": 71.44201790990957
+  },
+  "reinsp_saving": {
+   "median": 29.951897737847204,
+   "min": 15.636199030011616,
+   "max": 43.66898135461398
+  },
+  "top3_share": 0.6465291797673676,
+  "top3_names": [
+   "door edge R",
+   "door edge L",
+   "base flange"
+  ],
+  "ladder": {
+   "median": -2.649931306729353,
+   "p90": 0.628510644768991,
+   "max": 3.309821678565885,
+   "n": 19,
+   "median_practical": -2.8865467943586927
+  },
+  "ladder_P_over_target": {
+   "min": 0.9703246809992209,
+   "max": 2.75828712780267
+  },
+  "plan1": {
+   "cost": 165.07667415356894,
+   "P": 0.009852626772437116,
+   "none": 7,
+   "inspect_now": 15,
+   "hfmi": 3,
+   "fesma": 9,
+   "reinsp": 17,
+   "reinsp_only": 2,
+   "z_max_action": 58.4
+  },
+  "best_family": "Fe-SMA top-k, inspect rest +re-insp",
+  "best_family_practical": {
+   "median": 18.54287668671366,
+   "min": 9.303795791867708,
+   "max": 37.458977087499974
+  }
  }
 }

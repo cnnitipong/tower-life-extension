@@ -339,6 +339,138 @@ ag = t5["c_low_toughness_placement"]["aggregate"]["EN0.3"]
 put("svPlLo", f"{ag['saving_pct_min']:.0f}", "20 low-toughness layouts: min saving vs own crews [%]")
 put("svPlHi", f"{ag['saving_pct_max']:.0f}", "max")
 
+# ---------------------------------------------------------------- second review round (aero, joint, FE, capacity)
+_RI = os.path.join(os.path.dirname(PAPER), "results", "ideaA")
+AJ = json.load(open(os.path.join(_RI, "review", "aero_joint_summary.json")))
+AP = json.load(open(os.path.join(_RI, "review", "aero_plan.json")))
+FE = json.load(open(os.path.join(_RI, "fea2", "summary.json")))
+CP = json.load(open(os.path.join(_RI, "capacity", "F30_summary.json")))
+pa = AJ["aero"]["per_class"]
+put("ofRuns", "231", "OpenFAST runs: 11 wind speeds x 6 seeds x 3 turbulence classes + wake (run_aero.py)")
+for cls, t in (("I16", "A"), ("I14", "B"), ("I18", "W"), ("wake", "Wk")):
+    lo, hi = pa[cls]["ratio_below40m"]
+    put(f"ofLo{t}", f"{lo:.2f}", f"OpenFAST/spectral Omega, details below 40 m, min ({cls})")
+    put(f"ofHi{t}", f"{hi:.2f}", f"OpenFAST/spectral Omega, details below 40 m, max ({cls})")
+    put(f"ofDoor{t}", f"{pa[cls]['ratio_door']:.2f}", f"OpenFAST/spectral Omega at the door ({cls})")
+    put(f"ofTop{t}", f"{pa[cls]['ratio_top']:.0f}", f"OpenFAST/spectral Omega at the top weld ({cls})")
+put("ofRho", f"{min(v['rank_spearman'] for v in pa.values()):.2f}", "min Spearman rank corr. of detail damage, OpenFAST vs spectral")
+put("ofUpMax", f"{100 * max(v['max_damage_above40m_vs_door_OF'] for v in pa.values()):.0f}", "max OpenFAST damage above 40 m relative to the door [%]")
+IS = AJ["aero"]["I_scaling"]; WK = AJ["aero"]["wake"]
+put("ofWB", f"{IS['OF_W_over_B_door']:.2f}", "OpenFAST damage ratio I=0.18 / I=0.14 at the door")
+put("ofIcube", f"{IS['I_cubed']:.2f}", "(0.18/0.14)^3")
+put("ofIexp", f"{IS['OF_exponent_door']:.1f}", "effective turbulence exponent, OpenFAST, door")
+put("ofWake", f"{WK['OF_multiplier_door']:.2f}", "OpenFAST damage multiplier, 7 D waked vs ambient, door")
+put("ofFrand", f"{WK['frandsen_multiplier']:.2f}", "Frandsen effective-turbulence multiplier at 7 D, m = 3")
+for key, t in (("A24u|aero=1", "A"), ("W24u|aero=1", "W"), ("B24u|aero=1", "B"), ("A24u|aero=2", "Wk")):
+    r = AP[key]
+    put(f"apP{t}", pct(r["nominal"]["P_aero"], 2), f"{key}: P_sys of the nominal 1 % plan under OpenFAST damage [%]")
+    put(f"apPnone{t}", pct(r["P_none_aero"], 1), f"{key}: P_sys no action [%]")
+    put(f"apCost{t}", f"{r['reopt']['cost']:.0f}", f"{key}: re-optimised cost at 1 % [kEUR]")
+    put(f"apNom{t}", f"{r['nominal']['cost']:.0f}", f"{key}: nominal plan cost [kEUR]")
+put("apUpW", f"{AP['A24u|aero=2']['reopt']['upper_actions']}", "wake case: actions above 45 m in the re-optimised plan")
+put("apWkPct", f"{100 * (AP['A24u|aero=2']['reopt']['cost'] / AP['A24u|aero=2']['nominal']['cost'] - 1):.0f}", "wake case: extra cost at 1 % [%]")
+dP3 = max(abs(AP[k]["nominal"]["P_aero"] - AP[k]["nominal"]["P_spectral"]) for k in AP if k.endswith("=3"))
+put("apDPthree", f"{dP3 * 1e5:.0f}", "upper tower raised to OpenFAST: max change of P_sys of nominal plans [1e-5]")
+JO = AJ["joint"]
+put("jtN", JO["n"], "joint LHS samples")
+put("jtLo", f"{JO['opt_cost_p5_50_95'][0]:.0f}", "joint: optimised cost at 1 %, 5th pct"); put("jtMed", f"{JO['opt_cost_p5_50_95'][1]:.0f}", "median"); put("jtHi", f"{JO['opt_cost_p5_50_95'][2]:.0f}", "95th pct")
+put("jtNomOver", JO["nominal_P_over_1pct"], "joint: samples where the nominal plan exceeds 1 %")
+put("jtNomMed", pct(JO["nominal_P_p5_50_95"][1], 2), "joint: nominal plan P median [%]")
+put("jtNomHi", pct(JO["nominal_P_p5_50_95"][2], 1), "joint: nominal plan P 95th pct [%]")
+put("jtNomMax", pct(JO["nominal_P_max"], 1), "joint: nominal plan P max [%]")
+put("jtNoRe", JO["n_noreinsp_feasible"], "joint: samples where 1 % is reachable without re-inspection")
+sv = JO["reinsp_saving_p5_50_95"]
+put("jtReLo", pct(sv[0]), "joint re-inspection saving 5th pct [%]"); put("jtReMed", pct(sv[1]), "median"); put("jtReHi", pct(sv[2]), "95th")
+put("jtReMin", JO["reinsp_in_opt_min"], "joint: fewest re-inspections in an optimised plan")
+put("jtLadHalf", JO["ladder_P_over_0p5pct"], "joint: ladder (target 0.5 %) above 0.5 %")
+put("jtLadOne", JO["ladder_P_over_1pct"], "joint: ladder (target 0.5 %) above 1 %")
+put("jtLadMed", pct(JO["ladder_P_p5_50_95"][1], 2), "joint: ladder P median [%]")
+put("jtLadHi", pct(JO["ladder_P_p5_50_95"][2], 1), "joint: ladder P 95th pct [%]")
+rh = JO["spearman_cost"]
+put("jtRhoA", f"{rh['pod_x0']:.2f}", "rank corr. cost vs POD a50"); put("jtRhoB", f"{rh['pod_b']:.2f}", "rank corr. cost vs POD slope")
+put("jtRhoNext", f"{max(abs(v) for k, v in rh.items() if k not in ('pod_x0', 'pod_b')):.2f}", "largest other |rank corr.|")
+SH = FE["shell"]; M1 = SH["M1"]; BK = FE["buckling"]; WD = FE["welds"]
+put("feFone", f"{M1['f_fore_aft_Hz'][0]:.3f}", "full shell f1 [Hz]")
+put("feMesh", f"{100 * max(abs(v) for v in SH['mesh_check_M1_vs_M2'].values()):.1f}", "max change M1 -> M2 of f and SCFs [%]")
+put("feNel", f"{M1['n_shells']:,}".replace(",", "{,}"), "full shell elements, mesh M1"); put("feNelB", f"{SH['M2']['n_shells']:,}".replace(",", "{,}"), "mesh M2")
+fr, un = M1["framed"], M1["unframed"]
+put("feTop", f"{abs(fr['top_disp_m']):.2f}", "top displacement under 50-yr storm [m]")
+put("feDoorV", f"{fr['scf_door_vertical_max']:.2f}", "framed door, vertical hot spot max"); put("feDoorSide", f"{fr['scf_door_side_mid']:.2f}", "framed door side mid")
+put("feDoorUn", f"{max(un['scf_door_vertical_max'], un['scf_door_tangential_max']):.2f}", "unframed door hot spot max")
+put("feBase", f"{fr['scf_base']:.2f}", "base hot spot SCF"); put("feFlA", f"{fr['scf_flange_29']:.2f}", "flange 29 m"); put("feFlB", f"{fr['scf_flange_58']:.2f}", "flange 58 m")
+put("feGirth", f"{fr['scf_girth']:.2f}", "girth weld hot spot SCF")
+mb = fr["membrane_over_beam_tension_side"]
+put("feMemLo", f"{min(mb):.2f}", "membrane/beam stress min"); put("feMemHi", f"{max(mb):.2f}", "max")
+L = BK["lba"]; G = BK["gmnia"]
+put("lbaFr", f"{L['M1_framed']['lam1']:.2f}", "LBA framed"); put("lbaThin", f"{L['M1_framed_thin0.9']['lam1']:.2f}", "LBA thin")
+put("lbaUn", f"{L['M1_unframed']['lam1']:.2f}", "LBA unframed"); put("lbaMesh", f"{100 * abs(BK['mesh_check_lba_M1_vs_M2']):.1f}", "LBA M1 vs M2 [%]")
+put("lbaZ", f"{L['M1_framed']['mode_peak']['z']:.1f}", "LBA mode peak height [m]")
+put("lbaRatio", f"{L['M1_framed']['ratio_to_classical']:.2f}", "LBA critical stress / classical away from door")
+for k, t in (("M1_framed", "Fr"), ("M1_unframed", "Un"), ("M1_framed_thin0.9", "Thin")):
+    put(f"gm{t}", f"{G[k]['lam_peak']:.2f}", f"GMNIA {k}: highest load factor reached (lower bound)")
+put("gmAmp", f"{1000 * G['M1_framed']['imperfection']['amplitude']:.1f}", "imperfection amplitude [mm]")
+import glob as _g
+kk = []
+for fn in _g.glob(os.path.join(_RI, "fea2", "gmnia_M1_*.json")):
+    d = json.load(open(fn))
+    if "tangent_stiffness_ratio_last" in d:
+        kk.append(d["tangent_stiffness_ratio_last"])
+c = json.load(open(os.path.join(_RI, "fea2", "gmnia_M1_framed.json")))["curve"]
+kk.append((c[-1][0] - c[-2][0]) / (c[-2][1] - c[-1][1]) / ((c[2][0] - c[1][0]) / (c[1][1] - c[2][1])))
+put("gmKLo", f"{100 * min(kk):.0f}", "tangent stiffness at the last step / initial, min [%]"); put("gmKHi", f"{100 * max(kk):.0f}", "max [%]")
+put("whsMax", f"{WD['door']['hs_p1_max']:.2f}", "door submodel hot spot, max principal, corner")
+put("whsSide", f"{WD['door']['hs_par_side_mid']:.2f}", "door submodel hot spot, side")
+put("wKwDoor", f"{WD['door']['Kw']['at_max']:.2f}", "door ENS K_w at corner"); put("wKwBar", f"{WD['door']['Kw_bar_toe']['at_max']:.2f}", "bar toe")
+put("wKwSide", f"{WD['door']['Kw']['side_mid']:.2f}", "door ENS K_w side")
+put("wEqDoor", f"{WD['door']['SCF_eq_ENS']:.2f}", "door SCF_eq = K_w 90/225")
+put("wKwGa", f"{WD['girth']['Kw']['e0_b']:.2f}", "girth K_w aligned"); put("wKwGb", f"{WD['girth']['Kw_design']:.2f}", "girth K_w e = 0.1t")
+put("wEqGirth", f"{WD['girth']['SCF_eq_ENS']:.2f}", "girth SCF_eq = K_w 71/225")
+put("wGmesh", f"{100 * abs(WD['girth']['mesh_change_aligned']):.1f}", "girth K_w mesh change [%]")
+q = CP["qubo"]["1"]
+put("capH", f"{CP['H_cap']:.0f}", "crew-hour limit [h]"); put("capHplan", f"{CP['H_plan']:.0f}", "hours of unconstrained plan")
+put("capCostU", f"{CP['cost_unconstrained']:.0f}", "unconstrained cost at E[N] = 0.3 [kEUR]")
+put("capCostQ", f"{q['best']['cost']:.0f}", "QUBO best capacity-feasible cost"); put("capGap", f"{q['best']['gap_to_lower_bound_pct']:.1f}", "gap to lower bound [%]")
+put("capHQ", f"{q['best']['hours']:.0f}", "hours of the QUBO plan"); put("capTq", f"{q['time_s']:.0f}", "QUBO time [s]")
+put("capNq", q["n_front"], "capacity-feasible QUBO front points")
+mm = list(CP["milp"].values())[0]
+put("capTm", f"{mm['solve_s'] / 3600:.1f}", "MILP time without incumbent [h]"); put("capNm", f"{mm['N']:,}".replace(",", "{,}"), "MILP variables")
+put("capRows", f"{mm['rows']:,}".replace(",", "{,}"), "MILP rows")
+RB = json.load(open(os.path.join(_RI, "review", "robust.json")))
+for q, t in (("0.9", "Nine"), ("1", "All")):
+    r = RB["robust"][q]
+    put(f"rbCost{t}", f"{r['cost_med']:.0f}", f"robust plan, P<=1 % in >= {q} of joint samples: median cost [kEUR]")
+    put(f"rbExtra{t}", f"{r['extra_vs_nominal_pct']:.0f}", f"robust plan {q}: extra median cost vs nominal plan [%]")
+    put(f"rbP{t}", pct(r["P_nominal"], 2), f"robust plan {q}: nominal P_sys [%]")
+put("rbNomShare", f"{100 * RB['nominal']['share_ok']:.0f}", "nominal 1 % plan: share of joint samples with P <= 1 % [%]")
+put("wEqDoorScaled", f"{WD['door']['SCF_eq_ENS'] * fr['scf_door_vertical_max'] / WD['door']['hs_p1_max']:.2f}",
+    "door ENS-equivalent SCF scaled by full-tower / solid-model hot spot")
+_gr = os.path.join(_RI, "capacity", "F30_greedy.json")
+if os.path.exists(_gr):
+    GR = json.load(open(_gr))
+    put("capGrCost", f"{GR['cost']:.0f}", "greedy repair heuristic: cost [kEUR]")
+    put("capGrGap", f"{GR['gap_to_lower_bound_pct']:.1f}", "greedy: gap to lower bound [%]")
+    put("capGrT", f"{GR['time_s']:.0f}", "greedy: time [s]")
+    put("capGrEN", f"{GR['EN']:.3f}", "greedy: exact E[N]")
+# second-round scenario fronts (review_numbers.py), when available
+R2T = {"A24u|corr=2": "CorA", "A24L|corr=2": "CorL", "A24u|scf_door_fix=2.27": "EnsFix", "A24u|scf_door=2.27": "Ens",
+       "A24u|scf_fe=1": "Fe", "A24u|scf_fe=2": "FeR"}
+for sc, t in R2T.items():
+    if sc not in RN:
+        continue
+    r = RN[sc]
+    put(f"rvPnone{t}", pct(r["P_none"], 1), f"review {sc}: P_sys no action [%]")
+    put(f"rvPmin{t}", pct(r["Pmin"], 2), f"review {sc}: lowest P_sys [%]")
+    put(f"rvPminNR{t}", pct(r["Pmin_noreinsp"], 2), f"review {sc}: lowest P_sys without re-inspection [%]")
+    put(f"rvCost{t}", kc(r["cost_at"]["0.01"], 0), f"review {sc}: cost at 1 % [kEUR]")
+    put(f"rvCostNR{t}", kc(r["cost_at_noreinsp"]["0.01"], 0), f"review {sc}: cost at 1 % without re-inspection")
+    put(f"rvCostTwo{t}", kc(r["cost_at"]["0.02"]), f"review {sc}: cost at 2 % [kEUR]")
+    put(f"rvRe{t}", kc(r["reinsp_saving"]["median"], 0), f"review {sc}: median re-inspection saving [%]")
+    put(f"rvTop{t}", pct(r["top3_share"], 0), f"review {sc}: top-3 share [%]")
+    p1 = r["plan1"]
+    put(f"rvFes{t}", p1["fesma"] if p1 else "--", f"review {sc}: Fe-SMA in 1 % plan")
+    put(f"rvHfmi{t}", p1["hfmi"] if p1 else "--", f"review {sc}: HFMI in 1 % plan")
+    put(f"rvNone{t}", p1["none"] if p1 else "--", f"review {sc}: untouched details in 1 % plan")
+
 with open(os.path.join(PAPER, "manuscript", "tables", "numbers.tex"), "w") as f:
     f.write("% generated by scripts/make_numbers_tex.py from data/numbers.json; do not edit\n")
     for k, v in OUT.items():

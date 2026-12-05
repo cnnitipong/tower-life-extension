@@ -185,6 +185,55 @@ def _site_tables_v2(site, t_past, over):
         S1["dvec"] = S1["dvec"] / S1["kappa"] * fac * kappa_new
         S1["kappa"] = kappa_new
         S1["dets"] = [dict(d, SCF=scf) if d["kind"] == "door" else d for d in S1["dets"]]
+    scf_fe = over_d.pop("scf_fe", None)               # all SCFs from the full-tower shell and weld-notch models; 1: kappa kept, 2: refitted
+    if scf_fe:
+        # hot-spot SCFs (full-tower shell model, IIW 0.4t/1.0t) mapped to the nominal FAT 71 curve with the
+        # hot-spot class FAT 90: base 1.56 and flanges 1.40 / 1.48 -> x 71/90; door and girth welds from the
+        # effective notch stress (r = 1 mm, FAT 225): SCF_eq = K_w FAT / 225 = 2.27 (door) and 1.06 (girth, e = 0.1t)
+        S1 = dict(S1)
+        new = []
+        for d in S1["dets"]:
+            if d["kind"] == "door":
+                new.append(2.27)
+            elif d["kind"] == "girth":
+                new.append(1.06)
+            elif d["z"] < 1.0:
+                new.append(1.56 * 71 / 90)
+            elif d["z"] < 40.0:
+                new.append(1.40 * 71 / 90)
+            else:
+                new.append(1.48 * 71 / 90)
+        new = np.array(new)
+        old = np.array([d["SCF"] for d in S1["dets"]])
+        fac = (new / old) ** 3
+        if scf_fe == 2:                                # design recalibrated with these SCFs (kappa refitted)
+            SA = _site_tables("A", 20.0, "v1", ())
+            kappa_new = 1.0 / (GAMMA_MF ** 3 * 20 * (SA["dvec"] / SA["kappa"] * fac).max())
+            S1["dvec"] = S1["dvec"] / S1["kappa"] * fac * kappa_new
+            S1["kappa"] = kappa_new
+        else:
+            S1["dvec"] = S1["dvec"] * fac
+        S1["dets"] = [dict(d, SCF=float(v)) for d, v in zip(S1["dets"], new)]
+    aero = over_d.pop("aero", None)                   # OpenFAST damage sums instead of spectral, kappa kept
+    if aero is not None:
+        # 1: OpenFAST/spectral ratio per detail for the site's turbulence class; 2: site A behind a
+        # turbine 7 D upwind (all directions waked); 3: as 1 but never below the spectral value
+        import json as _json
+        a = _json.load(open(os.path.join(OUT, "aero", "aero_summary.json")))
+        cls = "wake" if aero == 2 else {"A": "I16", "B": "I14", "W": "I18"}[site]
+        r = np.array(a["aero"][cls]["omega"]) / np.array(a["spectral"]["A" if aero == 2 else site])
+        if aero == 3:
+            r = np.maximum(r, 1.0)
+        S1 = dict(S1)
+        S1["dvec"] = S1["dvec"] * r
+    corr = over_d.pop("corr", None)                   # uniform wall loss by corrosion [mm], kappa kept
+    if corr is not None:
+        # stress ranges grow with t / (t - dt) (section modulus ~ t), damage with its cube; the
+        # thinner wall also enters the crack-growth and storm-fracture check
+        S1 = dict(S1)
+        t0 = np.asarray(S1["t_mm"], float)
+        S1["dvec"] = S1["dvec"] * (t0 / (t0 - corr)) ** 3
+        S1["t_mm"] = t0 - corr
     P = dict(rbi2.PAR2); P["T_past"] = t_past
     P.update(over_d)
     if P.get("multiT1"):
