@@ -84,7 +84,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;font-size:13px;color:var(
 <div class="hero-grid">
 <div>
 <div class="kicker">Wind tower life extension</div>
-<h1>Inspect early, strengthen little. <span>Plan an old tower in seconds.</span></h1>
+<h1>Inspect widely, strengthen little, come back. <span>Plan an old tower in seconds.</span></h1>
 <p class="lead">Every weld of a 20-year-old 5-MW tower has its own failure risk. Choose a target, let a risk-ladder rule pick the actions, change any weld by hand, and see the exact system risk and the cost of the plan.</p>
 <a class="btn" href="#input">Start planning</a> <a class="btn ghost" href="#farm">Farm view</a>
 <div id="err">Plotly could not be loaded; the numbers still work but charts are hidden.</div>
@@ -171,7 +171,7 @@ I = Instance("A24u")                       # site A, 20-year-old tower
 plan = ladder(I.s1[:, 0] / 0.005, (3, 1.5, 0.2, 0.05))   # target 1 %, halved
 print(I.F(plan[None], "bi", "exact"))      # [[total cost kEUR, P_sys]]
 PY</pre>
-<div class="card cite"><b>Cite:</b> N. Praphaphankul, C. Khosakitchalert. Inspect early, strengthen little: cost–risk optimization of inspection and retrofit for aging wind turbine towers and farms. Submitted to <i>Structures</i>.</div>
+<div class="card cite"><b>Cite:</b> N. Praphaphankul, C. Khosakitchalert. Inspect widely, strengthen little, come back: cost–risk optimization of inspection and retrofit for aging wind turbine towers and farms. Submitted to <i>Structures</i>.</div>
 <p style="margin-top:18px"><a class="btn" href="https://github.com/cnnitipong/tower-life-extension">GitHub</a></p>
 </div></div></section>
 </main>

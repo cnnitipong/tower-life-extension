@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/figures/concept.png" width="88%" alt="aging farm, 24 welded details, one option per detail, cost against risk"></p>
 
 <h1 align="center">tower-life-extension</h1>
-<p align="center"><b>Inspect early, strengthen little: cost–risk optimization of inspection and retrofit for aging wind turbine towers and farms</b></p>
+<p align="center"><b>Inspect widely, strengthen little, come back: cost–risk optimization of inspection and retrofit for aging wind turbine towers and farms</b></p>
 
 <p align="center">
 <a href="https://nitipong.com/tower-life-extension"><img src="https://img.shields.io/badge/live%20demo-nitipong.com-DE5C8E" alt="live demo"></a>
@@ -135,7 +135,7 @@ tests/          quick checks
 
 ```bibtex
 @article{praphaphankul2026tower,
-  title   = {Inspect early, strengthen little: cost–risk optimization of inspection and retrofit for aging wind turbine towers and farms},
+  title   = {Inspect widely, strengthen little, come back: cost–risk optimization of inspection and retrofit for aging wind turbine towers and farms},
   author  = {Praphaphankul, Nitipong and Khosakitchalert, Chavanont},
   journal = {Structures},
   note    = {submitted},
