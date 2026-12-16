@@ -413,7 +413,13 @@ put("wGmesh", f"{100 * abs(WD['girth']['mesh_change_aligned']):.1f}", "girth K_w
 q = CP["qubo"]["1"]
 put("capH", f"{CP['H_cap']:.0f}", "crew-hour limit [h]"); put("capHplan", f"{CP['H_plan']:.0f}", "hours of unconstrained plan")
 put("capCostU", f"{CP['cost_unconstrained']:.0f}", "unconstrained cost at E[N] = 0.3 [kEUR]")
-put("capCostQ", f"{q['best']['cost']:.0f}", "QUBO best capacity-feasible cost"); put("capGap", f"{q['best']['gap_to_lower_bound_pct']:.1f}", "gap to lower bound [%]")
+_capLB = SV["task5_F30"]["check_vs_paper_opt_cost_at"]["0.3"]["mckp_exact"]
+put("capLB", f"{_capLB:.0f}", "cheapest uncapped farm plan found at exact E[N] = 0.3 (knapsack) [kEUR]")
+put("capCostQ", f"{q['best']['cost']:.0f}", "QUBO best capacity-feasible cost")
+put("capGap", f"{100 * (q['best']['cost'] / _capLB - 1):.1f}", "QUBO capped plan above cheapest uncapped plan found [%]")
+for _e, _t in (("0.3", "Three"), ("1", "One"), ("0.1", "Tenth")):
+    _c = SV["task5_F30"]["check_vs_paper_opt_cost_at"][_e]
+    put(f"bkSub{_t}", f"{100 * (_c['paper'] / _c['mckp_exact'] - 1):.1f}", f"best-known farm front vs exact-E[N] knapsack at E[N]={_e} [%]")
 put("capHQ", f"{q['best']['hours']:.0f}", "hours of the QUBO plan"); put("capTq", f"{q['time_s']:.0f}", "QUBO time [s]")
 put("capNq", q["n_front"], "capacity-feasible QUBO front points")
 mm = list(CP["milp"].values())[0]
@@ -432,9 +438,25 @@ _gr = os.path.join(_RI, "capacity", "F30_greedy.json")
 if os.path.exists(_gr):
     GR = json.load(open(_gr))
     put("capGrCost", f"{GR['cost']:.0f}", "greedy repair heuristic: cost [kEUR]")
-    put("capGrGap", f"{GR['gap_to_lower_bound_pct']:.1f}", "greedy: gap to lower bound [%]")
+    put("capGrGap", f"{100 * (GR['cost'] / _capLB - 1):.1f}", "greedy: above cheapest uncapped plan found [%]")
     put("capGrT", f"{GR['time_s']:.0f}", "greedy: time [s]")
     put("capGrEN", f"{GR['EN']:.3f}", "greedy: exact E[N]")
+_lg = os.path.join(_RI, "capacity", "F30_lagrange_gen.json")
+if os.path.exists(_lg):
+    LG = json.load(open(_lg))
+    put("lgMinH", f"{LG['min_hours_pareto_candidates']:.0f}", "fewest crew hours of the cost-risk class candidates at E[N] = 0.3")
+    put("lgNmilp", LG["gen_n_milp"], "hour-priced tower MILPs solved for the Lagrangian candidates")
+    put("lgCPU", f"{LG['gen_cpu_s'] / 3600:.1f}", "CPU hours to generate the hour-priced candidates")
+    put("lgNnew", LG["n_hour_priced"], "new hour-priced class plans")
+    put("lgCost", f"{LG['lagrange']['cost']:.0f}", "Lagrangian heuristic: capped plan cost [kEUR]")
+    put("lgHours", f"{LG['lagrange']['hours']:.0f}", "Lagrangian heuristic: crew hours")
+    put("lgLam", f"{LG['lagrange']['lam']:.1f}", "Lagrangian multiplier of the plan [kEUR/h]")
+    put("lgT", f"{LG['lagrange']['time_s']:.0f}", "Lagrangian heuristic: time after candidate generation [s]")
+    put("lgGap", f"{100 * (LG['lagrange']['cost'] / _capLB - 1):.1f}", "Lagrangian plan above cheapest uncapped plan [%]")
+    put("lgBound", f"{LG['lagrange']['dual_bound']:.0f}", "Lagrangian dual bound over the candidate set [kEUR]")
+    put("lgExact", f"{LG['exact_candidates']['cost']:.0f}", "exact capped optimum over the candidate set [kEUR]")
+    put("lgExactGap", f"{100 * (LG['exact_candidates']['cost'] / _capLB - 1):.1f}", "exact candidate optimum above cheapest uncapped plan [%]")
+    put("lgQvs", f"{100 * (1 - CP['qubo']['1']['best']['cost'] / LG['lagrange']['cost']):.1f}", "QUBO plan cheaper than Lagrangian plan [%]")
 R2T = {"A24u|corr=2": "CorA", "A24L|corr=2": "CorL", "A24u|scf_door_fix=2.27": "EnsFix", "A24u|scf_door=2.27": "Ens",
        "A24u|scf_fe=1": "Fe", "A24u|scf_fe=2": "FeR"}
 for sc, t in R2T.items():
