@@ -1,0 +1,13 @@
+{
+ "eps_r2": 0.3,
+ "H_cap": 302.008236444453,
+ "N": 778449,
+ "rows": 143646,
+ "nnz": 1705308,
+ "build_s": 3.7229104042053223,
+ "solve_s": 8263.685084581375,
+ "status": 1,
+ "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+ "bound": NaN,
+ "gap": NaN
+}
